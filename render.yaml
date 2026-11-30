@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: harsha-downloader-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: FILE_TTL_SECONDS
+        value: "3600"
+      - key: MAX_CONCURRENT
+        value: "2"
+      - key: DOWNLOAD_DIR
+        value: /app/downloads
